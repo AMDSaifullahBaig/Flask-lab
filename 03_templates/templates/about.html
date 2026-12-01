@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        about
+    </title>
+    <link rel="stylesheet" href="{{url_for('static',filename="about.css")}}"></link>
+</head>
+<body>
+    <p>This website is dedicated to help you learn</p>
+    {%for i in data%}
+    <li>{{i}}</li>
+    {%endfor%}
+</body>
+</html>
