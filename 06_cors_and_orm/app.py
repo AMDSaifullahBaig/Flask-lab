@@ -51,5 +51,23 @@ def display_filered_name(name):
     students=Student.query.filter_by(name=name).all()
     records=[{"id":student.userid,"name":student.name,"age":student.age} for student in students]
     return records
+@app.route("/delete/<int:id>",methods=["DELETE"])
+def delete_by_id(id):
+    if not id:
+        return {"message":"Student not found"},404
+    student=db.session.get(Student,id)
+    name=student.name
+    userid=student.userid
+    db.session.delete(student)
+    db.session.commit()
+    return {"message":f"The user {name} id {id} is removed"}
+@app.route("/update/<int:id>",methods=["PATCH"])
+def update(id):
+    data=request.get_json()
+    record=db.session.get(Student,id)
+    name=data.get("name","")
+    record.name=name
+    db.session.commit()
+    return {"message":"The record is updated"}
 if __name__=="__main__":
     app.run(debug=True) 
