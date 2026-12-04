@@ -21,7 +21,6 @@ def register():
     data=request.get_json()
     if not data:
         return {"message":"Request body must be valid JSON"},400
-
     try:
         userid=data["id"]
         name=data["name"]
